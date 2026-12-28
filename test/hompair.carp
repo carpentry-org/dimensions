@@ -6,8 +6,9 @@
 
 (deftest test
   (assert-equal test
-    &(of 1 2)
-    &(the (Hompair (Size.size 2) Int) (Hompair.init 1 2))
+    &[1 2]
+    &(let [pair (the (Hompair (Size.size 2) Int) (of 1 2))]
+      [@(Hompair.first &pair) @(Hompair.second &pair)])
     "of returns a Hompair of size 2")
   (assert-equal test
     2
